@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}HORIZON Events{% endblock %}</title>
+    <link rel="icon" href="{% static 'images/favicon.svg' %}" type="image/svg+xml">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-row">
+            <a class="brand" href="{% url 'dashboard' %}">
+                <img src="{% static 'images/favicon.svg' %}" alt="" width="34" height="34">
+                <span>HORIZON <strong>Events</strong></span>
+            </a>
+            {% with current=request.resolver_match.url_name %}
+            <nav class="main-nav" aria-label="Main menu">
+                <a href="{% url 'dashboard' %}" {% if current == 'dashboard' %}aria-current="page"{% endif %}>Dashboard</a>
+                <a href="{% url 'event_list' %}" {% if current == 'event_list' %}aria-current="page"{% endif %}>All Events</a>
+                <a href="{% url 'upcoming_events' %}" {% if current == 'upcoming_events' %}aria-current="page"{% endif %}>Upcoming Events</a>
+                <a href="{% url 'add_event' %}" {% if current == 'add_event' %}aria-current="page"{% endif %}>Add Event</a>
+            </nav>
+            {% endwith %}
+        </div>
+    </header>
+
+    {% block hero %}{% endblock %}
+
+    <main class="container">
+        {% for message in messages %}
+            <p class="message message-{{ message.tags }}" role="status">{{ message }}</p>
+        {% endfor %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">HORIZON School of Digital Technologies</div>
+    </footer>
+</body>
+</html>

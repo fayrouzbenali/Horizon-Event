@@ -1,0 +1,22 @@
+<article class="event-card">
+    <div class="card-poster">
+        {% include 'events/_poster.html' %}
+    </div>
+    <div class="card-body">
+        <div class="card-top">
+            <span class="category">{{ event.category }}</span>
+            {% include 'events/_status.html' %}
+        </div>
+        <h3>{{ event.title }}</h3>
+        <dl class="card-facts">
+            <div><dt>Date</dt><dd>{{ event.event_date|date:"j F Y" }}</dd></div>
+            <div><dt>Location</dt><dd>{{ event.location }}</dd></div>
+            <div><dt>Capacity</dt><dd>{{ event.capacity }} places</dd></div>
+        </dl>
+        <div class="card-actions">
+            <a class="button button-small" href="{% url 'event_details' event.id %}">View Details</a>
+            <a class="text-link" href="{% url 'edit_event' event.id %}">Modify</a>
+            <a class="text-link text-danger" href="{% url 'delete_event' event.id %}">Delete</a>
+        </div>
+    </div>
+</article>

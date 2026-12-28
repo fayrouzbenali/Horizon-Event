@@ -1,0 +1,17 @@
+{% extends 'events/base.html' %}
+
+{% block title %}Delete Event | HORIZON Events{% endblock %}
+
+{% block content %}
+<div class="confirm-box">
+    <h1>Delete this event?</h1>
+    <p>You are about to delete <strong>{{ event.title }}</strong>. This cannot be undone.</p>
+    <form method="post">
+        {% csrf_token %}
+        <div class="card-actions">
+            <button class="button button-danger" type="submit">Yes, delete</button>
+            <a class="button button-outline" href="{% url 'event_details' event.id %}">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

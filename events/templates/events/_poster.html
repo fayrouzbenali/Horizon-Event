@@ -1,0 +1,6 @@
+{% load static %}
+{% if event.poster %}
+    <img src="{{ event.poster.url }}" alt="Poster of {{ event.title }}">
+{% else %}
+    <img src="{% static 'images/default-poster.svg' %}" alt="No poster available">
+{% endif %}

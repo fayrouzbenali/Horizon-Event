@@ -1,0 +1,53 @@
+{% extends 'events/base.html' %}
+{% load static %}
+
+{% block title %}Dashboard | HORIZON Events{% endblock %}
+
+{% block hero %}
+<section class="hero">
+    <div class="container hero-row">
+        <div class="hero-text">
+            <h1>Welcome to HORIZON Events</h1>
+            <p>Conferences, workshops, seminars, competitions and training sessions: find what is
+               happening at HORIZON School, or publish your own event.</p>
+            <a class="button button-yellow" href="{% url 'add_event' %}">Add Event</a>
+        </div>
+        <img class="hero-image" src="{% static 'images/banner.svg' %}" alt="Calendar with two marked dates">
+    </div>
+</section>
+{% endblock %}
+
+{% block content %}
+<section class="stats" aria-label="Statistics">
+    <div class="stat"><strong>{{ total_count }}</strong><span>Total events</span></div>
+    <div class="stat stat-upcoming"><strong>{{ upcoming_count }}</strong><span>Upcoming events</span></div>
+    <div class="stat stat-past"><strong>{{ past_count }}</strong><span>Past events</span></div>
+</section>
+
+<section>
+    <div class="section-head">
+        <h2>Next on the calendar</h2>
+        <a class="text-link" href="{% url 'upcoming_events' %}">See all upcoming events</a>
+    </div>
+    {% if next_events %}
+        <ul class="agenda">
+        {% for event in next_events %}
+            <li>
+                <a href="{% url 'event_details' event.id %}">
+                    <span class="date-leaf">
+                        <span>{{ event.event_date|date:"M" }}</span>
+                        <strong>{{ event.event_date|date:"j" }}</strong>
+                    </span>
+                    <span class="agenda-text">
+                        <strong>{{ event.title }}</strong>
+                        <span>{{ event.category }}, {{ event.location }}</span>
+                    </span>
+                </a>
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p class="empty">No upcoming events available</p>
+    {% endif %}
+</section>
+{% endblock %}

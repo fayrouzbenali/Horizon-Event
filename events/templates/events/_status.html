@@ -1,0 +1,5 @@
+{% if event.event_date >= today %}
+    <span class="status status-upcoming">Upcoming</span>
+{% else %}
+    <span class="status status-finished">Finished</span>
+{% endif %}

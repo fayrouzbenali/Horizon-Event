@@ -1,0 +1,20 @@
+{% extends 'events/base.html' %}
+
+{% block title %}All Events | HORIZON Events{% endblock %}
+
+{% block content %}
+<div class="page-head">
+    <h1>All Events</h1>
+    <a class="button" href="{% url 'add_event' %}">Add Event</a>
+</div>
+
+{% if events %}
+    <div class="event-grid">
+    {% for event in events %}
+        {% include 'events/_event_card.html' %}
+    {% endfor %}
+    </div>
+{% else %}
+    <p class="empty">No events yet. Use the Add Event button to create the first one.</p>
+{% endif %}
+{% endblock %}
